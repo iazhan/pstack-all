@@ -49,6 +49,12 @@ jobs:
           git add -A
           git commit -m "chore(sync): sync pstack v${{ steps.diff.outputs.version }} (${{ steps.diff.outputs.sha }})"
           git push -u origin "$BRANCH" --force
-          gh pr create \
-            --title "chore(sync): sync pstack v${{ steps.diff.outputs.version }} (${{ steps.diff.outputs.sha }})" \
-            --body "Automated sync of \`pstack/\` from \`cursor/plugins\` (\`${{ steps.diff.outputs.sha }}\`) with regenerated Claude Code and Antigravity harness trees."
+          if gh pr list --head "$BRANCH" --state open --json number --jq 'length' | grep -qx '0'; then
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(sync): sync pstack v${{ steps.diff.outputs.version }} (${{ steps.diff.outputs.sha }})" \
+              --body "Automated sync of \`pstack/\` from \`cursor/plugins\` (\`${{ steps.diff.outputs.sha }}\`) with regenerated Claude Code and Antigravity harness trees."
+          else
+            echo "Pull request already exists for $BRANCH"
+          fi
