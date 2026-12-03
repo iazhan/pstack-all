@@ -2,7 +2,7 @@
   "repo": "https://github.com/cursor/plugins",
   "path": "pstack",
   "ref": "main",
-  "commit": "41e400932eca14f289e7db717a70455256b6d388",
-  "version": "0.15.48",
-  "syncedAt": "2026-11-25T03:52:52.003Z"
+  "commit": "ee0b0d82edfc0b352f78943a4703b7866d0f98e6",
+  "version": "0.15.50",
+  "syncedAt": "2026-12-03T04:35:10.095Z"
 }
