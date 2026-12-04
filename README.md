@@ -1,5 +1,7 @@
 # pstack-all
 
+English | [简体中文](./README.zh-CN.md)
+
 Standalone mirror of [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) with multi-harness plugin distributions for **Cursor**, **Claude Code**, and **Google Antigravity**.
 
 ## Structure
