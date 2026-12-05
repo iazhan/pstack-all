@@ -19,6 +19,7 @@ const TARGETS = [
     displayName: "Claude Code",
     adapterSource: join(PSTACK, "docs", "harness", "claude-code.md"),
     adapterDest: "docs/harness/claude-code.md",
+    agentMode: "native",
     manifests: ["plugin.json", ".claude-plugin/plugin.json"],
     includeLogo: false,
     transformAgent: null,
@@ -29,6 +30,8 @@ const TARGETS = [
     displayName: "Antigravity",
     adapterSource: join(ROOT, "adapters", "antigravity.md"),
     adapterDest: "docs/harness/antigravity.md",
+    agentMode: "reference",
+    agentDir: "references/agents",
     manifests: ["plugin.json", ".antigravity-plugin/plugin.json"],
     includeLogo: true,
     transformAgent: transformAntigravityAgent,
@@ -101,7 +104,6 @@ function transformAntigravityAgent(relPath, content) {
   const fmLines = rawFrontmatter
     .split("\n")
     .filter((line) => !/^(is_background|model|subagent|mainAgent):/.test(line));
-  fmLines.push("subagent: true", "mainAgent: false", "model: inherit");
 
   let body = rawBody;
   if (relPath === "agents/poteto-agent.md") {
@@ -197,12 +199,26 @@ const baseManifest = JSON.parse(readFileSync(join(PSTACK, "plugin.json"), "utf8"
 function renderTarget(target) {
   const copies = [
     ...walk(SKILLS),
-    ...walk(join(PSTACK, "agents")),
     ...walk(join(PSTACK, GUIDE)),
     join(PSTACK, "README.md"),
   ];
   const files = new Map(copies.map((path) => [relative(PSTACK, path), file(path)]));
   files.set(target.adapterDest, file(target.adapterSource));
+
+  const agentsRoot = join(PSTACK, "agents");
+  for (const agentPath of walk(agentsRoot)) {
+    const origRel = relative(PSTACK, agentPath).replace(/\\/g, "/");
+    const subRel = relative(agentsRoot, agentPath).replace(/\\/g, "/");
+    const destRel = target.agentMode === "reference" ? posix.join(target.agentDir, subRel) : origRel;
+    let entry = file(agentPath);
+    if (target.transformAgent) {
+      entry = {
+        bytes: Buffer.from(target.transformAgent(origRel, entry.bytes.toString("utf8"))),
+        executable: entry.executable,
+      };
+    }
+    files.set(destRel, entry);
+  }
 
   if (target.includeLogo && existsSync(join(PSTACK, "assets", "logo.png"))) {
     files.set("assets/logo.png", file(join(PSTACK, "assets", "logo.png")));
@@ -217,15 +233,6 @@ function renderTarget(target) {
     if (wrap) files.get(path).bytes = Buffer.from(text.replace(/^(# .*)\n+/m, `$1\n\n${line}\n\n`));
   }
 
-  if (target.transformAgent) {
-    for (const [path, entry] of files) {
-      if (path.startsWith("agents/") && path.endsWith(".md")) {
-        const transformed = target.transformAgent(path, entry.bytes.toString("utf8"));
-        entry.bytes = Buffer.from(transformed);
-      }
-    }
-  }
-
   files.set("LICENSE", file(join(PSTACK, "LICENSE")));
   const manifestBytes = target.buildManifest(baseManifest);
   for (const manifest of target.manifests) {
@@ -237,6 +244,14 @@ function renderTarget(target) {
     const text = entry.bytes.toString("utf8").replace(LINK, (link, href) => {
       const resolved = resolve(path, href);
       if (!resolved || resolved.split("/")[0] === ".." || has(files, resolved)) return link;
+      if (target.agentMode === "reference" && resolved.startsWith("agents/")) {
+        const refAgent = posix.join(target.agentDir, resolved.slice("agents/".length));
+        if (has(files, refAgent)) {
+          let relHref = posix.relative(posix.dirname(path), refAgent);
+          if (!relHref.startsWith(".")) relHref = `./${relHref}`;
+          return `](${relHref}${href.slice(href.search(/[#?]|$/))})`;
+        }
+      }
       const kind = statSync(join(PSTACK, resolved)).isDirectory() ? "tree" : "blob";
       return `](${GITHUB}/${kind}/main/pstack/${resolved}${href.slice(href.search(/[#?]|$/))})`;
     });
