@@ -1,7 +1,7 @@
 <EXTREMELY_IMPORTANT>
 You have pstack.
 
-Invoke the `poteto-mode` skill (`pstack:poteto-mode` in Claude Code, `$pstack:poteto-mode` in Codex, `/pstack:poteto-mode` in CodeBuddy) and follow its instructions when a task meets any of these:
+Invoke the `poteto-mode` skill (`pstack:poteto-mode` in Claude Code, `$pstack:poteto-mode` in Codex, `/poteto-mode` in the CodeBuddy IDE, `/pstack:poteto-mode` in the CodeBuddy CLI) and follow its instructions when a task meets any of these:
 
 - it touches more than one file, or changes a signature other files call
 - it involves a design or architecture choice

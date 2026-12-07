@@ -125,7 +125,7 @@ codebuddy --plugin-dir "<stage dir>/codebuddy"
 }
 ```
 
-使用 [`.codebuddy-plugin/marketplace.json`](./.codebuddy-plugin/marketplace.json) 与 [`harness/pstack/codebuddy/`](./harness/pstack/codebuddy/)。插件内 skill 以清单 `name` 作为命名空间，需写作 `/pstack:<name>`（例如 `/pstack:poteto-mode`），裸名不可用。产物包含 `agents/`，因此 `/agents` 中会出现 `pstack:poteto-agent` 与 `pstack:comment-sicko`。各角色模型选择保存在 `~/.codebuddy/pstack-models.md` 或 `<project>/.codebuddy/pstack-models.md`，由随包提供的 `SessionStart` Hook 自动注入。
+使用 [`.codebuddy-plugin/marketplace.json`](./.codebuddy-plugin/marketplace.json) 与 [`harness/pstack/codebuddy/`](./harness/pstack/codebuddy/)。IDE 的斜杠菜单按裸名列出这些 skill，直接用 `/poteto-mode`。独立 CLI 按插件命名空间注册，需要写 `/pstack:poteto-mode`。产物包含 `agents/`，可委派给 `pstack:poteto-agent` 与 `pstack:comment-sicko`。各角色模型选择保存在 `~/.codebuddy/pstack-models.md` 或 `<project>/.codebuddy/pstack-models.md`，由随包提供的 `SessionStart` Hook 自动注入。
 
 #### 通用 `~/.agents/skills/`（Gemini CLI、DeepSeek Harness、Prime Agent、skills-only Codex）
 

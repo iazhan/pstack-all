@@ -125,7 +125,7 @@ To give a team the marketplace automatically, add it to `.codebuddy/settings.jso
 }
 ```
 
-Uses [`.codebuddy-plugin/marketplace.json`](./.codebuddy-plugin/marketplace.json) and [`harness/pstack/codebuddy/`](./harness/pstack/codebuddy/). Plugin skills carry the manifest `name` as a namespace, so invoke them as `/pstack:<name>` (for example `/pstack:poteto-mode`). Bare names do not resolve. The tree ships `agents/`, so `pstack:poteto-agent` and `pstack:comment-sicko` appear in `/agents`. Per-role model choices live in `~/.codebuddy/pstack-models.md` or `<project>/.codebuddy/pstack-models.md`, and the bundled `SessionStart` hook injects them.
+Uses [`.codebuddy-plugin/marketplace.json`](./.codebuddy-plugin/marketplace.json) and [`harness/pstack/codebuddy/`](./harness/pstack/codebuddy/). The IDE slash menu lists these skills by their bare names, so `/poteto-mode` works there. The standalone CLI registers them under the plugin namespace, so use `/pstack:poteto-mode` in the CLI. The tree ships `agents/`, so `pstack:poteto-agent` and `pstack:comment-sicko` are available for delegation. Per-role model choices live in `~/.codebuddy/pstack-models.md` or `<project>/.codebuddy/pstack-models.md`, and the bundled `SessionStart` hook injects them.
 
 #### Shared `~/.agents/skills/` (Gemini CLI, DeepSeek Harness, Prime Agent, skills-only Codex)
 
