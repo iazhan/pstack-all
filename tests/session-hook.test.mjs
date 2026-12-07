@@ -268,3 +268,25 @@ test("CodeBuddy hook injects validated roles, filters injected text, and honors 
     rmSync(home, { recursive: true, force: true });
   }
 });
+
+test(
+  "CodeBuddy hook finds the user sheet under USERPROFILE when HOME points elsewhere",
+  { skip: process.platform !== "win32" },
+  () => {
+    const home = makeTmpHome();
+    const profile = makeTmpHome();
+    try {
+      mkdirSync(join(profile, ".codebuddy"), { recursive: true });
+      writeFileSync(join(profile, ".codebuddy", "pstack-models.md"), "bug-fix: glm-5.4\n");
+      const out = runNodeHook(
+        "codebuddy",
+        { HOME: home, USERPROFILE: profile },
+        '{"hook_event_name":"SessionStart","source":"startup"}',
+      );
+      assert.match(JSON.parse(out).hookSpecificOutput.additionalContext, /glm-5\.4/);
+    } finally {
+      rmSync(home, { recursive: true, force: true });
+      rmSync(profile, { recursive: true, force: true });
+    }
+  },
+);

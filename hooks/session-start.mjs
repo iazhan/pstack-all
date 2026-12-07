@@ -34,8 +34,23 @@ const SHEET_PREAMBLE =
   "Each role line is an explicit model instruction for the `Agent` tool's `model` parameter; " +
   "`inherit-parent` or `auto` omits `model`. Use these instead of reading the sheet:";
 
-function homeDir() {
-  return process.env.HOME || process.env.USERPROFILE || homedir();
+// CodeBuddy stores ~/.codebuddy under USERPROFILE on Windows, but a Git Bash
+// shell can point HOME at an unrelated directory. Try every plausible home.
+function homeDirs() {
+  const dirs = [];
+  const push = (dir) => {
+    if (dir && !dirs.includes(dir)) dirs.push(dir);
+  };
+  if (process.platform === "win32") {
+    push(process.env.USERPROFILE);
+    push(process.env.HOME);
+  } else {
+    push(process.env.HOME);
+  }
+  try {
+    push(homedir());
+  } catch {}
+  return dirs;
 }
 
 function readStdin() {
@@ -72,7 +87,7 @@ function findSheet() {
   const candidates = [];
   const project = process.env.CODEBUDDY_PROJECT_DIR;
   if (project) candidates.push(join(project, ".codebuddy", "pstack-models.md"));
-  candidates.push(join(homeDir(), ".codebuddy", "pstack-models.md"));
+  for (const dir of homeDirs()) candidates.push(join(dir, ".codebuddy", "pstack-models.md"));
   for (const path of candidates) {
     try {
       if (existsSync(path) && statSync(path).isFile() && readFileSync(path)) return path;
