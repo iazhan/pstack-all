@@ -93,7 +93,14 @@ copilot plugin install pstack@pstack-all
 
 #### CodeBuddy
 
-CodeBuddy 从 marketplace 目录加载插件。在克隆仓库中，仓库根目录就是 marketplace：
+使用独立 CodeBuddy CLI 时，先添加本仓库为市场，再安装插件：
+
+```bash
+/plugin marketplace add iazhan/pstack-all
+/plugin install pstack@pstack-all
+```
+
+CodeBuddy IDE 自带的是精简版 CLI，没有 `marketplace add`。在 IDE 里改为指向一个克隆目录：
 
 ```bash
 codebuddy --plugin-dir .
@@ -107,6 +114,16 @@ codebuddy --plugin-dir "<stage dir>/codebuddy"
 ```
 
 在 CodeBuddy IDE 中，从 IDE 终端启动内置 CLI 并使用同一参数（Windows 上为 `buddycn --cli -- --plugin-dir <dir>`）。`--plugin-dir` 会把插件装进 `~/.codebuddy/plugins/cache`，后续会话仍然有效。重启 IDE 或执行 `/reload-plugins` 使其加载。
+
+要让团队自动获得该市场，可写进 `.codebuddy/settings.json`：
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "pstack-all": { "source": { "source": "github", "repo": "iazhan/pstack-all" } }
+  }
+}
+```
 
 使用 [`.codebuddy-plugin/marketplace.json`](./.codebuddy-plugin/marketplace.json) 与 [`harness/pstack/codebuddy/`](./harness/pstack/codebuddy/)。插件内 skill 以清单 `name` 作为命名空间，需写作 `/pstack:<name>`（例如 `/pstack:poteto-mode`），裸名不可用。产物包含 `agents/`，因此 `/agents` 中会出现 `pstack:poteto-agent` 与 `pstack:comment-sicko`。各角色模型选择保存在 `~/.codebuddy/pstack-models.md` 或 `<project>/.codebuddy/pstack-models.md`，由随包提供的 `SessionStart` Hook 自动注入。
 

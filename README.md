@@ -93,7 +93,14 @@ Uses [`.github/plugin/marketplace.json`](./.github/plugin/marketplace.json) and 
 
 #### CodeBuddy
 
-CodeBuddy loads a plugin from a marketplace directory. In a clone, the repository root is that marketplace:
+With the standalone CodeBuddy CLI, add this repository as a marketplace, then install the plugin:
+
+```bash
+/plugin marketplace add iazhan/pstack-all
+/plugin install pstack@pstack-all
+```
+
+The CodeBuddy IDE ships a smaller CLI that has no `marketplace add`. There, point it at a checkout:
 
 ```bash
 codebuddy --plugin-dir .
@@ -106,7 +113,17 @@ node bin/pstack-all.mjs --only codebuddy --yes
 codebuddy --plugin-dir "<stage dir>/codebuddy"
 ```
 
-Inside the CodeBuddy IDE, run the bundled CLI from the IDE terminal with the same flag (`buddycn --cli -- --plugin-dir <dir>` on Windows). `--plugin-dir` installs the plugin into `~/.codebuddy/plugins/cache` and keeps it for later sessions. Restart the IDE, or run `/reload-plugins`, to load it.
+Inside the IDE, run the bundled CLI from the IDE terminal with the same flag (`buddycn --cli -- --plugin-dir <dir>` on Windows). `--plugin-dir` installs the plugin into `~/.codebuddy/plugins/cache` and keeps it for later sessions. Restart the IDE, or run `/reload-plugins`, to load it.
+
+To give a team the marketplace automatically, add it to `.codebuddy/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "pstack-all": { "source": { "source": "github", "repo": "iazhan/pstack-all" } }
+  }
+}
+```
 
 Uses [`.codebuddy-plugin/marketplace.json`](./.codebuddy-plugin/marketplace.json) and [`harness/pstack/codebuddy/`](./harness/pstack/codebuddy/). Plugin skills carry the manifest `name` as a namespace, so invoke them as `/pstack:<name>` (for example `/pstack:poteto-mode`). Bare names do not resolve. The tree ships `agents/`, so `pstack:poteto-agent` and `pstack:comment-sicko` appear in `/agents`. Per-role model choices live in `~/.codebuddy/pstack-models.md` or `<project>/.codebuddy/pstack-models.md`, and the bundled `SessionStart` hook injects them.
 
