@@ -1,5 +1,7 @@
 # pstack-all
 
+[![npm version](https://img.shields.io/npm/v/pstack-all)](https://www.npmjs.com/package/pstack-all)
+
 English | [简体中文](./README.zh-CN.md)
 
 Standalone mirror of [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) with multi-harness plugin distributions, `SessionStart` automatic routing hooks, and a zero-dependency CLI installer for **Cursor**, **Claude Code**, **Google Antigravity**, **Codex**, **GitHub Copilot**, and shared **`~/.agents/skills/`** harnesses.
@@ -21,13 +23,15 @@ This repository syncs only upstream `pstack/` (60 skills, 2 agents) with zero so
 
 ### Unified CLI (`pstack-all`)
 
-Run from a local clone (or via `npx pstack-all` once published to npm):
+Install directly via [`pstack-all` on npm](https://www.npmjs.com/package/pstack-all) (Node >= 20, zero dependencies):
 
 ```bash
-node bin/pstack-all.mjs            # interactive picker (TTY)
-node bin/pstack-all.mjs --list     # show harnesses and detected CLIs
-node bin/pstack-all.mjs --yes      # install into every detected CLI on PATH
+npx pstack-all            # interactive picker (TTY)
+npx pstack-all --list     # show harnesses and detected CLIs
+npx pstack-all --yes      # install into every detected CLI on PATH
 ```
+
+Or install globally (`npm install -g pstack-all` -> `pstack-all`), or run from a local clone with `node bin/pstack-all.mjs`.
 
 Common flags:
 
@@ -50,7 +54,7 @@ Common flags:
 
 ```bash
 # Via unified CLI (uses `agy plugin install` if `agy` is on PATH, else copies to ~/.gemini/config/plugins/pstack)
-node bin/pstack-all.mjs --only agy --yes
+npx pstack-all --only agy --yes
 
 # Via Antigravity CLI directly from a clone
 agy plugin install ./harness/pstack/antigravity
@@ -88,7 +92,7 @@ Uses [`.github/plugin/marketplace.json`](./.github/plugin/marketplace.json) and 
 #### Shared `~/.agents/skills/` (Gemini CLI, DeepSeek Harness, Prime Agent, skills-only Codex)
 
 ```bash
-node bin/pstack-all.mjs --only skills --yes
+npx pstack-all --only skills --yes
 ```
 
 Links each skill directory into `~/.agents/skills/` (or `<workspace>/.agents/skills/` with `--workspace`). Shared skills installations have no `SessionStart` routing hook; request `poteto-mode` explicitly or add a standing instruction in `AGENTS.md` / `GEMINI.md`.

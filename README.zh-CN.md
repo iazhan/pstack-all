@@ -1,5 +1,7 @@
 # pstack-all
 
+[![npm version](https://img.shields.io/npm/v/pstack-all)](https://www.npmjs.com/package/pstack-all)
+
 [English](./README.md) | 简体中文
 
 [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) 的独立同步镜像，面向 **Cursor**、**Claude Code**、**Google Antigravity**、**Codex**、**GitHub Copilot** 与通用 **`~/.agents/skills/`** 运行端提供多端插件分发、`SessionStart` 自动路由 Hook 及零依赖安装器。
@@ -21,13 +23,15 @@
 
 ### 统一安装 CLI（`pstack-all`）
 
-在本地克隆仓库中运行（发布 npm 包后可直接 `npx pstack-all`）：
+通过 [npm 上的 `pstack-all`](https://www.npmjs.com/package/pstack-all) 直接安装（需 Node >= 20，零依赖）：
 
 ```bash
-node bin/pstack-all.mjs            # 交互式选择已安装的运行端（TTY）
-node bin/pstack-all.mjs --list     # 列出支持端与 PATH 检测状态
-node bin/pstack-all.mjs --yes      # 自动安装到当前检测到的全部运行端 CLI
+npx pstack-all            # 交互式选择已安装的运行端（TTY）
+npx pstack-all --list     # 列出支持端与 PATH 检测状态
+npx pstack-all --yes      # 自动安装到当前检测到的全部运行端 CLI
 ```
+
+也可全局安装（`npm install -g pstack-all` 后运行 `pstack-all`），或在本地克隆仓库中运行 `node bin/pstack-all.mjs`。
 
 常用参数：
 
@@ -50,7 +54,7 @@ node bin/pstack-all.mjs --yes      # 自动安装到当前检测到的全部运�
 
 ```bash
 # 通过统一安装器（PATH 有 agy 时调用 agy plugin install，否则直接复制到 ~/.gemini/config/plugins/pstack）
-node bin/pstack-all.mjs --only agy --yes
+npx pstack-all --only agy --yes
 
 # 或直接使用 agy CLI 安装
 agy plugin install ./harness/pstack/antigravity
@@ -88,7 +92,7 @@ copilot plugin install pstack@pstack-all
 #### 通用 `~/.agents/skills/`（Gemini CLI、DeepSeek Harness、Prime Agent、skills-only Codex）
 
 ```bash
-node bin/pstack-all.mjs --only skills --yes
+npx pstack-all --only skills --yes
 ```
 
 将全部 skill 软链接到 `~/.agents/skills/`（加 `--workspace` 则链接到工作区 `.agents/skills/`）。该模式无自动 `SessionStart` hook，请直接指名使用 `poteto-mode`，或在 `AGENTS.md` / `GEMINI.md` 中添加常驻指引。
