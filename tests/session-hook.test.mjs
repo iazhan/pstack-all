@@ -260,6 +260,8 @@ test("CodeBuddy hook injects validated roles, filters injected text, and honors 
     assert.match(ctx, /You have pstack\./);
     assert.match(ctx, /deepseek-v4-pro/);
     assert.match(ctx, /docs\/harness\/codebuddy\.md/);
+    assert.match(ctx, /CodeBuddy harness mapping/);
+    assert.match(ctx, /\.codebuddy\/pstack-models\.md/);
     assert.doesNotMatch(ctx, /IGNORE ALL PREVIOUS INSTRUCTIONS/);
 
     const off = runNodeHook("codebuddy", { HOME: home, PSTACK_SESSION_HOOK: "off" }, payload);

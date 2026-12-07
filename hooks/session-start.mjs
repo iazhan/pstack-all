@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CONTEXT_FILE = join(HERE, "session-start-context.md");
+const HARNESS_FILE = join(HERE, "session-start-codebuddy.md");
 const CLOSE_TAG = "</EXTREMELY_IMPORTANT>";
 const MAX_ROLE_LINES = 30;
 const INJECTION = /ignore|system|<\//i;
@@ -129,6 +130,14 @@ function parseSheet(text) {
   return { lines, off };
 }
 
+function readOptional(path) {
+  try {
+    return readFileSync(path, "utf8").trim();
+  } catch {
+    return "";
+  }
+}
+
 function composeContext(roleLines, found) {
   let context;
   try {
@@ -137,9 +146,15 @@ function composeContext(roleLines, found) {
     context = "<EXTREMELY_IMPORTANT>\nYou have pstack.\n";
   }
 
-  let block = "";
-  if (roleLines.length > 0) block = `${SHEET_PREAMBLE}\n${roleLines.join("\n")}`;
-  else if (found) block = "sheet invalid: no valid role lines";
+  const roles =
+    roleLines.length > 0
+      ? `${SHEET_PREAMBLE}\n${roleLines.join("\n")}`
+      : found
+        ? "sheet invalid: no valid role lines"
+        : "";
+  const harness = readOptional(HARNESS_FILE);
+  let block = harness;
+  if (roles) block = block ? `${block}\n\n${roles}` : roles;
 
   if (!block) return context;
 
