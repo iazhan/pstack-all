@@ -1,6 +1,6 @@
 # pstack-all
 
-[![npm version](https://img.shields.io/npm/v/pstack-all)](https://www.npmjs.com/package/pstack-all)
+[![Repository](https://img.shields.io/badge/repository-iazhan%2Fpstack--all-181717?logo=github)](https://github.com/iazhan/pstack-all)
 
 English | [简体中文](./README.zh-CN.md)
 
