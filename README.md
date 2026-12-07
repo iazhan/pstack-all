@@ -8,6 +8,8 @@ Standalone mirror of [`cursor/plugins/pstack`](https://github.com/cursor/plugins
 
 This repository syncs only upstream `pstack/` (60 skills, 2 agents) with zero source modifications, and generates per-harness bundles from standalone adapters.
 
+**Fork note.** This copy is [`iazhan/pstack-all`](https://github.com/iazhan/pstack-all), and it adds the CodeBuddy harness on top of [`qiwihui/pstack-all`](https://github.com/qiwihui/pstack-all): `adapters/codebuddy.md`, `harness/pstack/codebuddy/`, and `.codebuddy-plugin/`. The `npx pstack-all` commands below resolve to the upstream npm package, which has no CodeBuddy bundle. Run `node bin/pstack-all.mjs` from this clone to install the trees in this repository.
+
 ## Structure
 
 - [`pstack/`](./pstack/) — verbatim standalone sync of `cursor/plugins/pstack` (Cursor-native).
@@ -67,14 +69,14 @@ agy plugin install ./harness/pstack/antigravity
 #### Claude Code
 
 ```bash
-/plugin marketplace add qiwihui/pstack-all
+/plugin marketplace add iazhan/pstack-all
 /plugin install pstack@pstack-all
 ```
 
 #### Codex
 
 ```bash
-codex plugin marketplace add qiwihui/pstack-all
+codex plugin marketplace add iazhan/pstack-all
 codex plugin add pstack@pstack-all
 ```
 
@@ -83,7 +85,7 @@ Uses [`.agents/plugins/marketplace.json`](./.agents/plugins/marketplace.json) an
 #### GitHub Copilot (CLI & App)
 
 ```bash
-copilot plugin marketplace add qiwihui/pstack-all
+copilot plugin marketplace add iazhan/pstack-all
 copilot plugin install pstack@pstack-all
 ```
 
@@ -94,7 +96,7 @@ Uses [`.github/plugin/marketplace.json`](./.github/plugin/marketplace.json) and 
 With the standalone CodeBuddy CLI, add this repository as a marketplace, then install the plugin:
 
 ```bash
-/plugin marketplace add qiwihui/pstack-all
+/plugin marketplace add iazhan/pstack-all
 /plugin install pstack@pstack-all
 ```
 
@@ -118,7 +120,7 @@ To give a team the marketplace automatically, add it to `.codebuddy/settings.jso
 ```json
 {
   "extraKnownMarketplaces": {
-    "pstack-all": { "source": { "source": "github", "repo": "qiwihui/pstack-all" } }
+    "pstack-all": { "source": { "source": "github", "repo": "iazhan/pstack-all" } }
   }
 }
 ```
@@ -135,7 +137,7 @@ Links each skill directory into `~/.agents/skills/` (or `<workspace>/.agents/ski
 
 #### Cursor
 
-Use [`pstack/`](./pstack/) directly or add `qiwihui/pstack-all` as a Cursor plugin marketplace via [`.cursor-plugin/marketplace.json`](./.cursor-plugin/marketplace.json).
+Use [`pstack/`](./pstack/) directly or add `iazhan/pstack-all` as a Cursor plugin marketplace via [`.cursor-plugin/marketplace.json`](./.cursor-plugin/marketplace.json).
 
 ## SessionStart hook & configuration
 

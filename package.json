@@ -4,10 +4,10 @@
   "description": "Standalone pstack distribution with multi-harness adapters, SessionStart hooks, and CLI installer for Cursor, Claude Code, Antigravity, Codex, GitHub Copilot, and shared ~/.agents/skills harnesses.",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://github.com/qiwihui/pstack-all#readme",
+  "homepage": "https://github.com/iazhan/pstack-all#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/qiwihui/pstack-all.git"
+    "url": "git+https://github.com/iazhan/pstack-all.git"
   },
   "engines": {
     "node": ">=20"

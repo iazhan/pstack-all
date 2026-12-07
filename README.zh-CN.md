@@ -8,6 +8,8 @@
 
 本仓库仅原样同步上游 `pstack/`（60 个 skill、2 个 agent），通过外部适配器按需生成各端产物。
 
+**本仓库是分支版本。** 这里是 [`iazhan/pstack-all`](https://github.com/iazhan/pstack-all)，在 [`qiwihui/pstack-all`](https://github.com/qiwihui/pstack-all) 之上增加了 CodeBuddy 运行端：`adapters/codebuddy.md`、`harness/pstack/codebuddy/` 与 `.codebuddy-plugin/`。下文 `npx pstack-all` 装的是上游 npm 包，其中没有 CodeBuddy 产物；要安装本仓库的产物，请在克隆目录中运行 `node bin/pstack-all.mjs`。
+
 ## 目录结构
 
 - [`pstack/`](./pstack/) — 从 `cursor/plugins/pstack` 原样同步的上游内容（Cursor 原生格式）。
@@ -67,14 +69,14 @@ agy plugin install ./harness/pstack/antigravity
 #### Claude Code
 
 ```bash
-/plugin marketplace add qiwihui/pstack-all
+/plugin marketplace add iazhan/pstack-all
 /plugin install pstack@pstack-all
 ```
 
 #### Codex
 
 ```bash
-codex plugin marketplace add qiwihui/pstack-all
+codex plugin marketplace add iazhan/pstack-all
 codex plugin add pstack@pstack-all
 ```
 
@@ -83,7 +85,7 @@ codex plugin add pstack@pstack-all
 #### GitHub Copilot（CLI 与 App）
 
 ```bash
-copilot plugin marketplace add qiwihui/pstack-all
+copilot plugin marketplace add iazhan/pstack-all
 copilot plugin install pstack@pstack-all
 ```
 
@@ -94,7 +96,7 @@ copilot plugin install pstack@pstack-all
 使用独立 CodeBuddy CLI 时，先添加本仓库为市场，再安装插件：
 
 ```bash
-/plugin marketplace add qiwihui/pstack-all
+/plugin marketplace add iazhan/pstack-all
 /plugin install pstack@pstack-all
 ```
 
@@ -118,7 +120,7 @@ codebuddy --plugin-dir "<stage dir>/codebuddy"
 ```json
 {
   "extraKnownMarketplaces": {
-    "pstack-all": { "source": { "source": "github", "repo": "qiwihui/pstack-all" } }
+    "pstack-all": { "source": { "source": "github", "repo": "iazhan/pstack-all" } }
   }
 }
 ```
@@ -135,7 +137,7 @@ npx pstack-all --only skills --yes
 
 #### Cursor
 
-直接使用 [`pstack/`](./pstack/) 目录，或通过 [`.cursor-plugin/marketplace.json`](./.cursor-plugin/marketplace.json) 添加 `qiwihui/pstack-all` 为插件市场。
+直接使用 [`pstack/`](./pstack/) 目录，或通过 [`.cursor-plugin/marketplace.json`](./.cursor-plugin/marketplace.json) 添加 `iazhan/pstack-all` 为插件市场。
 
 ## SessionStart Hook 与关闭方式
 
