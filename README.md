@@ -89,6 +89,18 @@ copilot plugin install pstack@pstack-all
 
 Uses [`.github/plugin/marketplace.json`](./.github/plugin/marketplace.json) and [`harness/pstack/copilot/`](./harness/pstack/copilot/). Load skills by bare name via `skill` or type `/pstack:<name>` in the CLI.
 
+#### CodeBuddy
+
+```bash
+# Stage the CodeBuddy marketplace with the unified CLI
+npx pstack-all --only codebuddy --yes
+
+# Point CodeBuddy at the staged marketplace (the repository root is the marketplace dir in a clone)
+codebuddy --plugin-dir "<marketplace dir>"
+```
+
+Uses [`.codebuddy-plugin/marketplace.json`](./.codebuddy-plugin/marketplace.json) and [`harness/pstack/codebuddy/`](./harness/pstack/codebuddy/). Plugin skills are namespaced by the manifest `name`: invoke them as `/pstack:<name>` (for example `/pstack:poteto-mode`), not by bare name. Per-role model choices live in `~/.codebuddy/pstack-models.md` (or `<project>/.codebuddy/pstack-models.md`), and the bundled `SessionStart` hook injects them.
+
 #### Shared `~/.agents/skills/` (Gemini CLI, DeepSeek Harness, Prime Agent, skills-only Codex)
 
 ```bash

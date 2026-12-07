@@ -89,6 +89,18 @@ copilot plugin install pstack@pstack-all
 
 使用 [`.github/plugin/marketplace.json`](./.github/plugin/marketplace.json) 与 [`harness/pstack/copilot/`](./harness/pstack/copilot/)。通过 `skill` 工具按裸名加载，或在 CLI 输入 `/pstack:<name>`。
 
+#### CodeBuddy
+
+```bash
+# 通过统一安装器暂存 CodeBuddy marketplace
+npx pstack-all --only codebuddy --yes
+
+# 让 CodeBuddy 指向该 marketplace（在克隆仓库中仓库根目录即 marketplace 目录）
+codebuddy --plugin-dir "<marketplace dir>"
+```
+
+使用 [`.codebuddy-plugin/marketplace.json`](./.codebuddy-plugin/marketplace.json) 与 [`harness/pstack/codebuddy/`](./harness/pstack/codebuddy/)。插件内 skill 以清单 `name` 作为命名空间，需写作 `/pstack:<name>`（例如 `/pstack:poteto-mode`），裸名不可用。各角色模型选择保存在 `~/.codebuddy/pstack-models.md`（或 `<project>/.codebuddy/pstack-models.md`），由随包提供的 `SessionStart` Hook 自动注入。
+
 #### 通用 `~/.agents/skills/`（Gemini CLI、DeepSeek Harness、Prime Agent、skills-only Codex）
 
 ```bash
