@@ -93,14 +93,18 @@ Uses [`.github/plugin/marketplace.json`](./.github/plugin/marketplace.json) and 
 
 #### CodeBuddy
 
-With the standalone CodeBuddy CLI, add this repository as a marketplace, then install the plugin:
+Add this repository as a marketplace, then install the plugin.
+
+In the CodeBuddy IDE, open the plugin manager, add the plugin source `iazhan/pstack-all`, and install `pstack`. Restart the IDE, or run `/reload-plugins`, to load it.
+
+With the standalone CLI:
 
 ```bash
 /plugin marketplace add iazhan/pstack-all
 /plugin install pstack@pstack-all
 ```
 
-The CodeBuddy IDE ships a smaller CLI that has no `marketplace add`. There, point it at a checkout:
+The IDE's built-in CLI has no `marketplace add` command, so use the plugin manager there. `--plugin-dir` is the development path, pointing at a checkout:
 
 ```bash
 codebuddy --plugin-dir .
@@ -113,7 +117,7 @@ node bin/pstack-all.mjs --only codebuddy --yes
 codebuddy --plugin-dir "<stage dir>/codebuddy"
 ```
 
-Inside the IDE, run the bundled CLI from the IDE terminal with the same flag (`buddycn --cli -- --plugin-dir <dir>` on Windows). `--plugin-dir` installs the plugin into `~/.codebuddy/plugins/cache` and keeps it for later sessions. Restart the IDE, or run `/reload-plugins`, to load it.
+`--plugin-dir` installs the plugin into `~/.codebuddy/plugins/cache` and keeps it for later sessions.
 
 To give a team the marketplace automatically, add it to `.codebuddy/settings.json`:
 

@@ -93,14 +93,18 @@ copilot plugin install pstack@pstack-all
 
 #### CodeBuddy
 
-使用独立 CodeBuddy CLI 时，先添加本仓库为市场，再安装插件：
+先添加本仓库为市场，再安装插件。
+
+在 CodeBuddy IDE 中打开插件管理器，点「添加插件来源」，填 `iazhan/pstack-all`，然后安装 `pstack`。重启 IDE 或执行 `/reload-plugins` 使其加载。
+
+使用独立 CLI：
 
 ```bash
 /plugin marketplace add iazhan/pstack-all
 /plugin install pstack@pstack-all
 ```
 
-CodeBuddy IDE 自带的是精简版 CLI，没有 `marketplace add`。在 IDE 里改为指向一个克隆目录：
+IDE 内置的 CLI 没有 `marketplace add`，所以在 IDE 里走插件管理器。`--plugin-dir` 属于开发路径，指向一个克隆目录：
 
 ```bash
 codebuddy --plugin-dir .
@@ -113,7 +117,7 @@ node bin/pstack-all.mjs --only codebuddy --yes
 codebuddy --plugin-dir "<stage dir>/codebuddy"
 ```
 
-在 CodeBuddy IDE 中，从 IDE 终端启动内置 CLI 并使用同一参数（Windows 上为 `buddycn --cli -- --plugin-dir <dir>`）。`--plugin-dir` 会把插件装进 `~/.codebuddy/plugins/cache`，后续会话仍然有效。重启 IDE 或执行 `/reload-plugins` 使其加载。
+`--plugin-dir` 会把插件装进 `~/.codebuddy/plugins/cache`，后续会话仍然有效。
 
 要让团队自动获得该市场，可写进 `.codebuddy/settings.json`：
 
